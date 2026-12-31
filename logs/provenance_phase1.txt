@@ -1,0 +1,4 @@
+Track: EVEN (Student ID ends in 4)
+Source: https://www.kaggle.com/datasets/colabsss/warehouse-iot-multi-source-operations-data
+Publisher: colabsss | File: warehouse_iot_dataset.csv | Rows: 2500 | Cols: 18
+Date accessed: 2026-12-29 | Licence: CC0: Public Domain
