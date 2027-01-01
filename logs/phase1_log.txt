@@ -14,3 +14,9 @@ Bronze Upload: warehouse_iot_dataset.csv (235.11 KiB, uploaded 2026-12-31 21:51:
 Policy Note: Prior East US validation hit RequestDisallowedByAzure before East Asia deployment succeeded
 
 [2027-01-01] Step 1.1.1 PASS: Opened Azure Databricks workspace dbw-6data006w-cw2 (East Asia) in rg-6data006w-cw2; verified Compute tab.
+
+[2027-01-01] Step 1.1.2 PASS: Created cluster cw2-spark-small (15-min auto-terminate) and notebook phase1_medallion in Databricks.
+
+[2027-01-01] Step 1.1.3 PASS: Uploaded warehouse_iot_dataset.csv to Unity Catalog volume bronze_vol.
+
+Step 1.1.3 PASS: Read warehouse_iot_dataset.csv from bronze_vol (2500 rows, 18 cols).
