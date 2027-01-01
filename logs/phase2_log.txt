@@ -1,0 +1,3 @@
+[2027-01-02] Step 2.1.1 PASS: Provisioned Azure Event Hubs namespace eh-globalmart-w2149474 (Basic, 1 TU, East Asia) in rg-6data006w-cw2
+Correlation ID: 0d8cd960-aeba-45af-959f-8d9e243782e8 | Subscription: Azure for Students | Deployed: 2027-01-01 12:07:18 am (portal display)
+Config Note: Local Authentication = Enabled, Minimum TLS = 1.2, Zone Redundancy = Enabled, Public access (IPv4)
