@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 from azure.eventhub import EventData
 from azure.eventhub.aio import EventHubProducerClient
 
+#Load
 load_dotenv()
 
 CONN_STR = os.getenv("EVENTHUB_CONNECTION_STRING", "").strip().strip('"')
@@ -17,11 +18,11 @@ CSV_PATH = Path("data/raw/warehouse_iot_dataset.csv")
 RATE_PER_SEC = float(os.getenv("EVENTS_PER_SEC", "10"))  # spec: 5-20 events/sec
 SEED = 42
 
-
+#Setting boundaries to avoid bad data streaming
 def clamp(val: float, low: float, high: float) -> float:
     return max(low, min(high, val))
 
-
+#rule-based classifier; alert, pick, pack, routine scan
 def classify_event_type(stock_risk: float, delay_sec: float) -> str:
     if stock_risk >= 0.75 or delay_sec >= 600:
         return "alert"
@@ -31,7 +32,7 @@ def classify_event_type(stock_risk: float, delay_sec: float) -> str:
         return "pack"
     return "rfid_scan"
 
-
+#Normalize a raw warehouse CSV row into the streaming JSON event contract
 def build_event(row: dict, idx: int, replay_start: datetime) -> dict:
     stock = float(row.get("Current_Stock_Level") or 0)
     capacity = float(row.get("Stock_Capacity") or 0)
@@ -58,7 +59,7 @@ def build_event(row: dict, idx: int, replay_start: datetime) -> dict:
         },
     }
 
-
+# # Replay CSV rows into Azure Event Hubs at a clamped rate (5-20/s) with graceful shutdown, retries and delivery counters.
 async def run_producer() -> None:
     if not CONN_STR:
         raise RuntimeError("Missing EVENTHUB_CONNECTION_STRING in .env")

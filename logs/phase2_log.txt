@@ -7,3 +7,11 @@ Config Note: Local Authentication = Enabled, Minimum TLS = 1.2, Zone Redundancy 
 [2027-01-02] Step 2.1.3 PASS: Created phase2_streaming/producer.py (asyncio replay at ~10 events/sec, 5-20/s clamp, retries, SIGINT/SIGTERM graceful shutdown). Verified .env ignored by .gitignore and fixed connection string format after initial ValueError.
 
 [2027-01-02] Step 2.1.4 PASS: Live smoke test delivered 555 events (failed=0, last=evt-42-00549) to warehouse-iot-events; graceful shutdown confirmed.
+
+[2027-01-02] Step 2.2.1 PASS: Provisioned Azure Stream Analytics job asa-globalmart-w2149474 (1 SU, StandardV2, East Asia) in rg-6data006w-cw2 | Correlation ID: 0edc3aa9-b15d-4d06-8cd9-b368c6debed2 | Subscription: Azure for Students | Deployed: 2027-01-02
+
+[2027-01-02] Step 2.2.2 PASS: Configured Event Hub input warehouse-iot-input (eh-globalmart-w2149474 / warehouse-iot-events, JSON/UTF-8) and ADLS Gen2 output streaming-sink (st6data006wcw2ea / gold, line-separated JSON, Append, year=/month=/day=/hour= partition)
+
+[2027-01-02] Step 2.2.3 PASS: Saved 10s tumbling window query (TIMESTAMP BY event_timestamp, EventVolume, AvgMetricValue, MaxLatencyMs) in phase2_streaming/asa_query.sql
+
+[2027-01-02] Step 2.2.4 PASS: Replay run delivered 154 events (failed=0, last logged evt-42-00149), verified gold/year=2027 output partition, and stopped asa-globalmart-w2149474 (no recent errors)
