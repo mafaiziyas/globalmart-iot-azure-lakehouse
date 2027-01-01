@@ -22,3 +22,8 @@ Policy Note: Prior East US validation hit RequestDisallowedByAzure before East A
 [2027-01-01] Step 1.1.3 PASS: Read warehouse_iot_dataset.csv from bronze_vol (2500 rows, 18 cols).
 
 [2027-01-01] Step 1.1.4 PASS: Wrote bronze_warehouse_iot Delta table (2500 rows, 20 cols).
+
+[2027-01-01] Step 1.1.5 AUDIT: Verified warehouse_iot_dataset.csv has 0 exact duplicates, 0 blank/NA cells, and 2500 valid 19-char timestamps; Removed: 0 is expected.
+
+[2027-01-01] Step 1.2.5 PASS: Wrote silver_warehouse_iot (2500 rows, 38 cols, partitioned by Warehouse_ID; 91 over-capacity rows flagged).
+
