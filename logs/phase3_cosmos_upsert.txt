@@ -1,0 +1,14 @@
+[EXPORTED] 300 docs -> data/curated/cosmos_products.json
+[SAMPLE] {
+  "id": "W1_P100",
+  "product_id": "P100",
+  "category": "W1",
+  "primary_metric": 137.875,
+  "secondary_metric": 260.0,
+  "target_label": 0,
+  "positive_target_rate": 0.125,
+  "record_count": 8,
+  "track": "EVEN",
+  "source_layer": "gold_warehouse_iot"
+}
+[UPSERT DONE] upserted=300 failed=0 total_ru=2685.00 elapsed=49.75s

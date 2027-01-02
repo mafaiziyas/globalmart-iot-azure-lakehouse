@@ -1,0 +1,3 @@
+[A_POINT_READ] count=1 runs=5 ru_min=1.00 ru_avg=1.00 ru_max=1.00 ms_avg=435.80
+[B_SINGLE_PART_PROJ] count=1 runs=5 ru_min=2.93 ru_avg=2.93 ru_max=2.93 ms_avg=159.24
+[C_CROSS_PART_FILTER] count=59 runs=5 ru_min=4.41 ru_avg=4.41 ru_max=4.41 ms_avg=180.00

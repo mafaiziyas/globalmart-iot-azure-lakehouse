@@ -15,3 +15,5 @@ Config Note: Local Authentication = Enabled, Minimum TLS = 1.2, Zone Redundancy 
 [2027-01-02] Step 2.2.3 PASS: Saved 10s tumbling window query (TIMESTAMP BY event_timestamp, EventVolume, AvgMetricValue, MaxLatencyMs) in phase2_streaming/asa_query.sql
 
 [2027-01-02] Step 2.2.4 PASS: Replay run delivered 154 events (failed=0, last logged evt-42-00149), verified gold/year=2027 output partition, and stopped asa-globalmart-w2149474 (no recent errors)
+
+[2027-01-02] Step 2.3.1 PARTIAL/BLOCKED: Authored phase2_streaming/blob_validator/function_app.py (@app.blob_trigger on gold/{name}, ALERT_THRESHOLD=0.75 coursework threshold, structured logging). Deployment to func-globalmart-w2149474 failed: Azure Cloud Shell rejected 'az functionapp flex-deploy' (unrecognized subcommand), 'az functionapp deploy' returned HTTP 415 on /home/mohomed/blob_validator.zip, and SCM/Kudu REST status check returned Unauthorized (interactive auth required); portal publish profiles were disabled and OIDC was not viable. Code and error screenshots retained for Part B walkthrough.
